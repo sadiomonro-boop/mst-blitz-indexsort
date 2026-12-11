@@ -37,7 +37,7 @@
  "per_trial_latency_ms": "Practice test 111 ms wall / 110 ms CPU; synthetic max-size cases (Python 3.13, min of 7): sparse50k 230, dense390 87, chain 161, star 137, repw 104, disconn 154, disc1 142, looprep 102, zerogiant 107 ms wall",
  "red_team_items": "0 critic rounds run by builder (coordinator spawns a separate red-team critic after this report); builder's own traps checked: exact ints (no float), loops skipped by union-find identity, repeated edges kept, weight-0 edges counted, disconnected incl. isolated vertex -> -1, n=1 -> 0, m<n-1 -> -1, output exactly one line",
  "tiebreak_metric": "CPU time (us, trimmed mean of 5 timed runs after 1 warm-up, net of null-entry control); a later entry passes an earlier one only when faster at 95% confidence over repeated runs",
- "time_used_min": 50,
+ "time_used_min": 29,
  "title": "Index-Sort Kruskal MST Solver",
  "total_final_time_s": "1.334 s wall / 1.313 s CPU over 10 max-size cases on this VM (Python 3.13); hidden final is 8 tests, caps 1.05-1.28 s wall each, so every case is far inside its cap"
 }
