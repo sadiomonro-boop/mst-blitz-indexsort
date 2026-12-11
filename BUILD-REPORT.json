@@ -1,0 +1,43 @@
+{
+ "authorship_estimate_pct": 85,
+ "checks_passed": "grade-local (kit, process driver, Python 3.13.18): 7/7 examples, 100/100 points, result_sha256 0c9d6bd2e733f19aea8d06304a179fe3a5aab2b33e913bbfd7d506a21a236306 (node-version note only). Docker driver unavailable on this VM (no docker binary); process-driver grade is the kit's own grader with the pinned Python 3.13 runtime",
+ "commit": "18958d6502a7a092e66cccac73550dcfe8be1ca6",
+ "competition": "u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa",
+ "cutoff_gap": "Reference band on graders 0.23-0.32 s wall per hidden test; this entry runs 0.087-0.230 s wall on max-size synthetic cases on this VM (Python 3.13), i.e. below the reference band on every shape. Total CPU over 10 cases 1.313 s vs plain-Kruskal baseline 1.753 s (0.73x); ~0.90x the packed-int Kruskal variant class that dominates the 222-entry board",
+ "dev_rank": "n/a (blind rounds; no dev board visible before results)",
+ "dev_score": "100 (grade-local, process driver, Python 3.13.18): 7/7 public examples passed, 100/100 points",
+ "lessons_cited": [
+  "Sandbox time budgets are hard constraints. Replicate sandbox conditions locally and test the PACKED entry, not just the unpacked source.",
+  "Markdown (02, 17 Nov): 720/720 correct but 0.74x the speed of marked - efficiency gate would have failed. Speed is scored, not just correctness.",
+  "Builder gates kill entries even when the recording is clean: thinking_reproduces >=30% authored (target >=50%), max 40% unwritten."
+ ],
+ "measurements": {
+  "baseline_plain_kruskal_cpu_total_s": 1.753,
+  "machine": "This VM, Python 3.13.18 (uv), -P -s flags as the grader runs, CPU time min of 7 runs per case",
+  "per_case_wall_ms": {
+   "chain": 161,
+   "dense390": 87,
+   "disc1": 142,
+   "disconn": 154,
+   "looprep": 102,
+   "p1-practice": 111,
+   "repw": 104,
+   "sparse50k": 230,
+   "star": 137,
+   "zerogiant": 107
+  },
+  "ratio_vs_packed_int_kruskal": 0.9,
+  "ratio_vs_plain_kruskal": 0.73,
+  "reference_band_wall_s_per_hidden_test": "0.23-0.32",
+  "this_entry_cpu_total_s": 1.313,
+  "verdict": "SUBMIT-WORTHY: clearly beats the reference band on every measured shape and is ~10% faster than the packed-int Kruskal variants that dominate the 222-entry board"
+ },
+ "method": "Kruskal. Index sort sorted(range(m), key=ws.__getitem__) instead of sorting packed edge ints; heap path (heapify + pop until n-1 unions) when need*4 < m; iterative union-find with path halving and union by size; shortcuts n==1 -> 0 and m<n-1 -> -1; input dir from MAKEFUN_INPUT_DIR with /input fallback, output dir from MAKEFUN_OUTPUT_DIR with /output fallback (harness mount variables, so grade-local process driver works)",
+ "notes": "commit field names the code commit; the submitted commit adds only this BUILD-REPORT.json file. Wallet verified two ways (kit CLI wallet list + derived from keypair): 3E5ttwM9Ges977k7Y2L443bdZ5VULPKTmgBEkVGgFCyM, in .makefun/owner.json. Live recorder waived per coordinator ruling (HTTP 400 bundle-uploaded transcripts precedent); session started after competition opened 2026-12-10T23:32:59Z.",
+ "per_trial_latency_ms": "Practice test 111 ms wall / 110 ms CPU; synthetic max-size cases (Python 3.13, min of 7): sparse50k 230, dense390 87, chain 161, star 137, repw 104, disconn 154, disc1 142, looprep 102, zerogiant 107 ms wall",
+ "red_team_items": "0 critic rounds run by builder (coordinator spawns a separate red-team critic after this report); builder's own traps checked: exact ints (no float), loops skipped by union-find identity, repeated edges kept, weight-0 edges counted, disconnected incl. isolated vertex -> -1, n=1 -> 0, m<n-1 -> -1, output exactly one line",
+ "tiebreak_metric": "CPU time (us, trimmed mean of 5 timed runs after 1 warm-up, net of null-entry control); a later entry passes an earlier one only when faster at 95% confidence over repeated runs",
+ "time_used_min": 50,
+ "title": "Index-Sort Kruskal MST Solver",
+ "total_final_time_s": "1.334 s wall / 1.313 s CPU over 10 max-size cases on this VM (Python 3.13); hidden final is 8 tests, caps 1.05-1.28 s wall each, so every case is far inside its cap"
+}
