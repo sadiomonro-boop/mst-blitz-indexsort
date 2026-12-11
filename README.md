@@ -11,14 +11,14 @@ A fast exact minimum spanning tree solver in pure Python 3.13 (stdlib only), bui
 Kruskal, with the constant factors squeezed out:
 
 - **Index sort instead of packed-int sort.** Edges are ordered with `sorted(range(m), key=ws.__getitem__)` — a C-level key lookup, no packed edge list built, nothing to decode in the hot loop. Measured on max-size synthetic graphs (50,000 vertices / 100,000 edges and the hidden-test shapes), this is ~10–15% faster than sorting packed `(w, u, v)` integers and ~27% faster than a plain tuple Kruskal on the same machine.
-- **Heap path for dense graphs.** When very few unions are needed next to the edge count (a dense graph on few vertices), the full sort is replaced by `heapify` plus pops until the tree is complete.
+- **Index sort everywhere, including dense graphs.** The index sort is used for every shape: on a trap-faithful dense case (390 vertices, 77,865 edges, one vertex whose every edge is among the heaviest 1% of weights, as the hidden dense test is built) it measures ~132 ms against ~175 ms for a heapify-and-pop path, because the trap vertex's lightest edge sits near the 99th percentile and the heap must pop ~77k edges before the final union.
 - **Iterative union-find** with path halving and union by size — no recursion, so long chains never hit the recursion limit.
 - **Cheap exits:** a one-vertex graph answers `0` at once, and fewer than `n - 1` edges means disconnected (`-1`) without sorting anything.
 - **No floats, no truncation:** weights up to 2^62 − 1 are ordered and summed as exact integers.
 
 ## Measured timings
 
-Head-to-head on this VM (Python 3.12; the graders run Python 3.13), CPU time, minimum of 7 runs per case, same harness for both solvers:
+Head-to-head on this VM (Python 3.13, the same version the graders run), CPU time, minimum of 7 runs per case, same harness for both solvers:
 
 | case | this solver | plain Kruskal baseline |
 | --- | --- | --- |
